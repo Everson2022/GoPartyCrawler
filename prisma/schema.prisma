@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model StagedEvent {
+  id             String    @id @default(uuid())
+  sourceId       String
+  sourceSite     String
+  sourceUrl      String
+  dataHash       String
+  title          String
+  description    String
+  locationName   String
+  address        String
+  imageUrl       String
+  category       String
+  date           DateTime
+  startTime      String
+  latitude       Float
+  longitude      Float
+  price          Float     @default(0)
+  isFree         Boolean   @default(false)
+  tags           String[]  @default([])
+  galleryUrls    String[]  @default([])
+  venueName      String
+  venueAddress   String
+  venueCategory  String
+  venuePhone     String?
+  venueInstagram String?
+  syncedAt       DateTime?
+  lastCrawledAt  DateTime
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([sourceSite, sourceId])
+  @@index([syncedAt])
+  @@map("staged_events")
+}
